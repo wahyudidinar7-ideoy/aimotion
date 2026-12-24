@@ -1,0 +1,200 @@
+{
+  "entities": {
+    "UserProfile": {
+      "title": "UserProfile",
+      "description": "Profil pengguna AI Motion Studio, paket langganan, peran, dan saldo kredit.",
+      "type": "object",
+      "properties": {
+        "uid": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "email": { "type": "string", "format": "email", "minLength": 3, "maxLength": 254 },
+        "displayName": { "type": "string", "minLength": 1, "maxLength": 120 },
+        "photoURL": { "type": "string", "maxLength": 500 },
+        "role": { "type": "string", "enum": ["user", "admin", "super_admin"] },
+        "plan": { "type": "string", "enum": ["free_trial", "starter", "creator", "professional", "business"] },
+        "credits": { "type": "number" },
+        "storageUsedMB": { "type": "number" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["uid", "email", "displayName", "role", "plan", "credits", "storageUsedMB", "createdAt", "updatedAt"]
+    },
+    "Project": {
+      "title": "Project",
+      "description": "Proyek video motion graphic milik pengguna.",
+      "type": "object",
+      "properties": {
+        "ownerId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "title": { "type": "string", "minLength": 1, "maxLength": 200 },
+        "topic": { "type": "string", "maxLength": 500 },
+        "ideaDescription": { "type": "string", "maxLength": 3000 },
+        "contentType": { "type": "string", "maxLength": 60 },
+        "platform": { "type": "string", "maxLength": 60 },
+        "targetDuration": { "type": "number" },
+        "language": { "type": "string", "enum": ["id", "ms", "en"] },
+        "voiceStyle": { "type": "string", "maxLength": 80 },
+        "voiceName": { "type": "string", "maxLength": 40 },
+        "visualStyle": { "type": "string", "maxLength": 120 },
+        "musicTrackId": { "type": "string", "maxLength": 80 },
+        "aspectRatio": { "type": "string", "enum": ["9:16", "16:9", "1:1"] },
+        "resolution": { "type": "string", "enum": ["720p", "1080p", "4k"] },
+        "status": { "type": "string", "enum": ["draft", "scripted", "storyboarded", "ready", "rendered"] },
+        "script": { "type": "string", "maxLength": 15000 },
+        "hook": { "type": "string", "maxLength": 500 },
+        "cta": { "type": "string", "maxLength": 500 },
+        "presetId": { "type": "string", "maxLength": 80 },
+        "subtitleConfig": { "type": "object" },
+        "captions": { "type": "object" },
+        "totalCreditsUsed": { "type": "number" },
+        "sceneCount": { "type": "number" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": [
+        "ownerId",
+        "title",
+        "contentType",
+        "platform",
+        "targetDuration",
+        "language",
+        "aspectRatio",
+        "resolution",
+        "status",
+        "presetId",
+        "sceneCount",
+        "totalCreditsUsed",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "Scene": {
+      "title": "Scene",
+      "description": "Adegan storyboard di dalam sebuah proyek video.",
+      "type": "object",
+      "properties": {
+        "ownerId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "order": { "type": "number" },
+        "duration": { "type": "number" },
+        "narration": { "type": "string", "maxLength": 2000 },
+        "visualDescription": { "type": "string", "maxLength": 1500 },
+        "visualPrompt": { "type": "string", "maxLength": 1500 },
+        "visualSource": { "type": "string", "enum": ["motion_graphic", "studio_asset", "ai_image", "ai_video", "uploaded"] },
+        "assetId": { "type": "string", "maxLength": 200 },
+        "animationType": { "type": "string", "maxLength": 80 },
+        "transition": { "type": "string", "maxLength": 80 },
+        "cameraMove": { "type": "string", "maxLength": 80 },
+        "soundEffect": { "type": "string", "maxLength": 80 },
+        "hasVoiceOver": { "type": "boolean" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": [
+        "ownerId",
+        "order",
+        "duration",
+        "narration",
+        "visualDescription",
+        "visualPrompt",
+        "visualSource",
+        "animationType",
+        "transition",
+        "cameraMove",
+        "hasVoiceOver",
+        "updatedAt"
+      ]
+    },
+    "RenderJob": {
+      "title": "RenderJob",
+      "description": "Riwayat proses rendering video pengguna.",
+      "type": "object",
+      "properties": {
+        "ownerId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "projectId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "projectTitle": { "type": "string", "minLength": 1, "maxLength": 200 },
+        "aspectRatio": { "type": "string", "enum": ["9:16", "16:9", "1:1"] },
+        "resolution": { "type": "string", "enum": ["720p", "1080p", "4k"] },
+        "format": { "type": "string", "enum": ["mp4", "webm"] },
+        "duration": { "type": "number" },
+        "fileSizeBytes": { "type": "number" },
+        "creditsCharged": { "type": "number" },
+        "status": { "type": "string", "enum": ["completed", "failed"] },
+        "errorMessage": { "type": "string", "maxLength": 500 },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["ownerId", "projectId", "projectTitle", "aspectRatio", "resolution", "format", "duration", "fileSizeBytes", "creditsCharged", "status", "createdAt"]
+    },
+    "ContentIdea": {
+      "title": "ContentIdea",
+      "description": "Ide konten harian yang dihasilkan AI untuk pengguna.",
+      "type": "object",
+      "properties": {
+        "ownerId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "category": { "type": "string", "minLength": 1, "maxLength": 80 },
+        "title": { "type": "string", "minLength": 1, "maxLength": 200 },
+        "theme": { "type": "string", "maxLength": 200 },
+        "hook": { "type": "string", "maxLength": 500 },
+        "summary": { "type": "string", "maxLength": 1500 },
+        "targetAudience": { "type": "string", "maxLength": 300 },
+        "suggestedFormat": { "type": "string", "enum": ["9:16", "16:9", "1:1"] },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["ownerId", "category", "title", "hook", "summary", "suggestedFormat", "createdAt"]
+    },
+    "AssetRecord": {
+      "title": "AssetRecord",
+      "description": "Metadata aset visual/audio milik pengguna.",
+      "type": "object",
+      "properties": {
+        "ownerId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "name": { "type": "string", "minLength": 1, "maxLength": 200 },
+        "category": { "type": "string", "enum": ["object", "icon", "illustration", "character", "background", "decorative", "audio", "uploaded"] },
+        "source": { "type": "string", "enum": ["user_upload", "ai_generated", "built_in"] },
+        "mimeType": { "type": "string", "maxLength": 80 },
+        "sizeBytes": { "type": "number" },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["ownerId", "name", "category", "source", "mimeType", "sizeBytes", "createdAt"]
+    },
+    "AdminConfig": {
+      "title": "AdminConfig",
+      "description": "Konfigurasi tarif kredit dan pengaturan default platform oleh admin.",
+      "type": "object",
+      "properties": {
+        "defaultCredits": { "type": "number" },
+        "costPer15s720p": { "type": "number" },
+        "costPer15s1080p": { "type": "number" },
+        "costPer15s4k": { "type": "number" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["defaultCredits", "costPer15s720p", "costPer15s1080p", "costPer15s4k", "updatedAt"]
+    }
+  },
+  "firestore": {
+    "/users/{userId}": {
+      "schema": { "$ref": "#/entities/UserProfile" },
+      "description": "Profil pengguna pribadi dan peran akun."
+    },
+    "/projects/{projectId}": {
+      "schema": { "$ref": "#/entities/Project" },
+      "description": "Daftar proyek video pengguna."
+    },
+    "/projects/{projectId}/scenes/{sceneId}": {
+      "schema": { "$ref": "#/entities/Scene" },
+      "description": "Subkoleksi adegan storyboard milik proyek."
+    },
+    "/renders/{renderId}": {
+      "schema": { "$ref": "#/entities/RenderJob" },
+      "description": "Riwayat render video pengguna."
+    },
+    "/contentIdeas/{ideaId}": {
+      "schema": { "$ref": "#/entities/ContentIdea" },
+      "description": "Ide konten harian tersimpan milik pengguna."
+    },
+    "/assets/{assetId}": {
+      "schema": { "$ref": "#/entities/AssetRecord" },
+      "description": "Metadata aset visual dan audio pengguna."
+    },
+    "/adminConfig/{configId}": {
+      "schema": { "$ref": "#/entities/AdminConfig" },
+      "description": "Pengaturan global platform yang dikelola admin."
+    }
+  }
+}

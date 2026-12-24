@@ -1,0 +1,6 @@
+{
+  "name": "AI Motion Studio",
+  "description": "Platform produksi video pendek dan motion graphic otomatis berbasis AI: dari ide menjadi naskah, storyboard, visual, voice over, subtitle, dan video siap unggah.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
